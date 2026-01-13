@@ -1,0 +1,188 @@
+ SecureHub Microservices Platform
+
+SecureHub is a microservices-based security platform built to showcase a real-world backend and frontend architecture using Spring Boot, Angular, and Node.js.
+The project focuses on clean service separation, security best practices, and containerized deployment using Docker.
+
+
+
+
+
+
+
+
+
+
+Architecture
+
+SecureHub follows a classic microservices architecture, where each service is responsible for a single business concern and runs independently.
+
+┌─────────────────────────────────────────────────────────────┐
+│                    SecureHub Platform                        │
+├─────────────────────────────────────────────────────────────┤
+│  Frontend (Angular 18)        │  Port: 4200                  │
+├───────────────────────────────┼─────────────────────────────┤
+│  Auth Service (Spring Boot)   │  Port: 5051                  │
+│  Product Service (Spring Boot)│  Port: 5052                  │
+│  Email Service (Node.js)      │  Port: 3000                  │
+├───────────────────────────────┼─────────────────────────────┤
+│  MySQL Database               │  Port: 3306                  │
+│  phpMyAdmin                   │  Port: 8081                  │
+└─────────────────────────────────────────────────────────────┘
+
+ Prerequisites
+
+Before running the project, ensure the following tools are installed:
+
+Docker Desktop (v20.10+)
+
+Docker Compose (v2.0+)
+
+Git
+
+Optional (for local development without Docker)
+
+Java JDK 17
+
+Maven 3.8+
+
+Node.js 18+
+
+Angular CLI (npm install -g @angular/cli)
+
+ Quick Start (Using Docker)
+
+Docker is the recommended way to run the full platform.
+
+Step 1: Clone the repository
+git clone https://github.com/alaeldin91/securehub-microservices.git
+cd securehub-microservices
+
+Step 2: Create environment file
+
+Create a .env file in the root directory:
+
+MYSQL_ROOT_PASSWORD=root123
+MYSQL_DATABASE=securehub_db
+MYSQL_USER=securehub
+MYSQL_PASSWORD=securehub123
+
+JWT_SECRET=your-super-secure-jwt-secret-key-minimum-32-characters
+
+AUTH_SERVICE_PORT=5051
+PRODUCT_SERVICE_PORT=5052
+EMAIL_SERVICE_PORT=3000
+FRONTEND_PORT=4200
+
+Step 3: Start all services
+docker-compose up -d --build
+
+Step 4: Verify containers
+docker-compose ps
+
+
+All services should be running successfully.
+
+Step 5: Access the application
+Service	URL
+Frontend Dashboard	http://localhost:4200
+
+Auth Service API	http://localhost:5051
+
+Product Service API	http://localhost:5052
+
+Email Service API	http://localhost:3000
+
+phpMyAdmin	http://localhost:8081
+ Local Development (Without Docker)
+Backend Services
+Auth Service
+cd backend/securehub-auth-service
+mvn clean install
+mvn spring-boot:run
+
+Product Service
+cd backend/securehub-product-service
+mvn clean install
+mvn spring-boot:run
+
+Common Security Module
+cd backend/securehub-common-security
+mvn clean install
+
+Node.js Email Service
+cd nodejs-service
+npm install
+npm start
+
+Frontend (Angular)
+cd frontend/securehub-dashboard
+npm install
+ng serve
+
+ Project Structure
+securehub-microservices/
+├── backend/
+│   ├── securehub-auth-service/      # Authentication & authorization
+│   ├── securehub-product-service/   # Product management APIs
+│   └── securehub-common-security/   # Shared JWT & security logic
+├── frontend/
+│   └── securehub-dashboard/         # Angular admin dashboard
+├── nodejs-service/                  # Email & PDF services
+├── docker-compose.yml               # Docker orchestration
+└── .env                             # Environment variables
+
+
+This section documents actual problems faced during development and how they were solved.
+
+npm ci – package-lock out of sync
+
+Use:
+
+RUN npm install --legacy-peer-deps
+
+Port already in use
+
+Ensure ports 4200, 5051, 5052, 3000, 3306, 8081 are free.
+
+MySQL initialization delay
+
+Wait for MySQL health check or restart containers:
+
+docker-compose restart
+
+Missing Node.js modules (validator, pdfkit)
+
+Install missing dependencies:
+
+npm install validator pdfkit --save
+
+ Approach, Challenges & Solutions
+
+This project was intentionally built as a learning-focused but production-aware system.
+
+Key Architectural Decisions
+
+Shared JWT logic via securehub-common-security
+
+Docker-first setup for environment consistency
+
+Multi-stage Docker builds for optimized images
+
+Health checks for reliable service startup
+
+
+Security Features
+
+JWT authentication
+
+Role-based access control (RBAC)
+
+BCrypt password hashing
+
+CORS configuration
+
+Input validation
+
+SQL injection protection
+
+Explicit documentation of real-world issues
