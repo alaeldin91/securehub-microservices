@@ -22,11 +22,11 @@ SecureHub follows a classic microservices architecture, where each service is re
 │  Frontend (Angular 18)        │  Port: 4200                  │
 ├───────────────────────────────┼─────────────────────────────┤
 │  Auth Service (Spring Boot)   │  Port: 5051                  │
-│  Product Service (Spring Boot)│  Port: 5052                  │
+│  Product Service (Spring Boot)│  Port: 5055              │
 │  Email Service (Node.js)      │  Port: 3000                  │
 ├───────────────────────────────┼─────────────────────────────┤
 │  MySQL Database               │  Port: 3306                  │
-│  phpMyAdmin                   │  Port: 8081                  │
+│  phpMyAdmin                   │  Port: 8080                │
 └─────────────────────────────────────────────────────────────┘
 
  Prerequisites
@@ -69,7 +69,7 @@ MYSQL_PASSWORD=securehub123
 JWT_SECRET=your-super-secure-jwt-secret-key-minimum-32-characters
 
 AUTH_SERVICE_PORT=5051
-PRODUCT_SERVICE_PORT=5052
+PRODUCT_SERVICE_PORT=5055
 EMAIL_SERVICE_PORT=3000
 FRONTEND_PORT=4200
 
@@ -88,11 +88,11 @@ Frontend Dashboard	http://localhost:4200
 
 Auth Service API	http://localhost:5051
 
-Product Service API	http://localhost:5052
+Product Service API	http://localhost:5055
 
 Email Service API	http://localhost:3000
 
-phpMyAdmin	http://localhost:8081
+phpMyAdmin	http://localhost:8080
  Local Development (Without Docker)
 Backend Services
 Auth Service
@@ -142,7 +142,7 @@ RUN npm install --legacy-peer-deps
 
 Port already in use
 
-Ensure ports 4200, 5051, 5052, 3000, 3306, 8081 are free.
+Ensure ports 4200, 5051, 5052, 3000, 3306, 8080 are free.
 
 MySQL initialization delay
 
