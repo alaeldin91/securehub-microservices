@@ -142,7 +142,7 @@ RUN npm install --legacy-peer-deps
 
 Port already in use
 
-Ensure ports 4200, 5051, 5052, 3000, 3306, 8080 are free.
+Ensure ports 4200, 5051, 5055, 3000, 3306, 8080 are free.
 
 MySQL initialization delay
 
