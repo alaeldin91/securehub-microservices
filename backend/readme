@@ -1,6 +1,20 @@
+ SecureHub Microservices Platform
+
+SecureHub is a microservices-based security platform built to showcase a real-world backend and frontend architecture using Spring Boot, Angular, and Node.js.
+The project focuses on clean service separation, security best practices, and containerized deployment using Docker.
+
+
+
+
+
+
+
+
+
+
 Architecture
 
-SecureHub follows a simple and clear microservices architecture, where each service has a single responsibility and runs independently.
+SecureHub follows a classic microservices architecture, where each service is responsible for a single business concern and runs independently.
 
 ┌─────────────────────────────────────────────────────────────┐
 │                    SecureHub Platform                        │
@@ -17,7 +31,7 @@ SecureHub follows a simple and clear microservices architecture, where each serv
 
  Prerequisites
 
-Before running the project, make sure the following tools are installed on your machine:
+Before running the project, ensure the following tools are installed:
 
 Docker Desktop (v20.10+)
 
@@ -25,7 +39,7 @@ Docker Compose (v2.0+)
 
 Git
 
-Optional (for running services without Docker):
+Optional (for local development without Docker)
 
 Java JDK 17
 
@@ -35,28 +49,25 @@ Node.js 18+
 
 Angular CLI (npm install -g @angular/cli)
 
- Quick Start (Docker – Recommended)
+ Quick Start (Using Docker)
 
-Docker is the easiest way to run the entire platform without worrying about local dependencies.
+Docker is the recommended way to run the full platform.
 
 Step 1: Clone the repository
 git clone https://github.com/alaeldin91/securehub-microservices.git
 cd securehub-microservices
 
-Step 2: Create the environment file
+Step 2: Create environment file
 
-Create a .env file in the project root:
+Create a .env file in the root directory:
 
-# Database Configuration
 MYSQL_ROOT_PASSWORD=root123
 MYSQL_DATABASE=securehub_db
 MYSQL_USER=securehub
 MYSQL_PASSWORD=securehub123
 
-# JWT Configuration
 JWT_SECRET=your-super-secure-jwt-secret-key-minimum-32-characters
 
-# Service Ports
 AUTH_SERVICE_PORT=5051
 PRODUCT_SERVICE_PORT=5052
 EMAIL_SERVICE_PORT=3000
@@ -65,11 +76,11 @@ FRONTEND_PORT=4200
 Step 3: Start all services
 docker-compose up -d --build
 
-Step 4: Verify running containers
+Step 4: Verify containers
 docker-compose ps
 
 
-All services should appear as running.
+All services should be running successfully.
 
 Step 5: Access the application
 Service	URL
@@ -82,10 +93,7 @@ Product Service API	http://localhost:5052
 Email Service API	http://localhost:3000
 
 phpMyAdmin	http://localhost:8081
-🛠️ Local Development (Without Docker)
-
-If you prefer running services manually, follow the steps below.
-
+ Local Development (Without Docker)
 Backend Services
 Auth Service
 cd backend/securehub-auth-service
@@ -111,71 +119,59 @@ cd frontend/securehub-dashboard
 npm install
 ng serve
 
-Project Structure
+ Project Structure
 securehub-microservices/
 ├── backend/
-│   ├── securehub-auth-service/      # Authentication & Authorization
-│   ├── securehub-product-service/   # Product Management
-│   └── securehub-common-security/   # Shared security logic (JWT, filters)
+│   ├── securehub-auth-service/      # Authentication & authorization
+│   ├── securehub-product-service/   # Product management APIs
+│   └── securehub-common-security/   # Shared JWT & security logic
 ├── frontend/
 │   └── securehub-dashboard/         # Angular admin dashboard
 ├── nodejs-service/                  # Email & PDF services
 ├── docker-compose.yml               # Docker orchestration
 └── .env                             # Environment variables
 
-API Overview
-Auth Service (5051)
 
-POST /api/auth/register – Register a new user
+This section documents actual problems faced during development and how they were solved.
 
-POST /api/auth/login – User login
+npm ci – package-lock out of sync
 
-POST /api/auth/refresh – Refresh JWT token
+Use:
 
-GET /api/users/me – Get current authenticated user
+RUN npm install --legacy-peer-deps
 
-Product Service (5052)
+Port already in use
 
-GET /api/products
+Ensure ports 4200, 5051, 5052, 3000, 3306, 8081 are free.
 
-GET /api/products/{id}
+MySQL initialization delay
 
-POST /api/products
+Wait for MySQL health check or restart containers:
 
-PUT /api/products/{id}
+docker-compose restart
 
-DELETE /api/products/{id}
+Missing Node.js modules (validator, pdfkit)
 
-Email Service (3000)
+Install missing dependencies:
 
-POST /api/email/send
+npm install validator pdfkit --save
 
-POST /api/email/validate
+ Approach, Challenges & Solutions
 
-POST /api/pdf/generate
+This project was intentionally built as a learning-focused but production-aware system.
 
-🔧 Configuration
-Database
+Key Architectural Decisions
 
-Host: localhost (or mysql inside Docker)
+Shared JWT logic via securehub-common-security
 
-Port: 3306
+Docker-first setup for environment consistency
 
-Database: securehub_db
+Multi-stage Docker builds for optimized images
 
-Username: securehub
+Health checks for reliable service startup
 
-Password: securehub123
 
-phpMyAdmin
-
-URL: http://localhost:8081
-
-Username: root
-
-Password: root123
-
- Security Features
+Security Features
 
 JWT authentication
 
@@ -185,25 +181,8 @@ BCrypt password hashing
 
 CORS configuration
 
-Request validation
+Input validation
 
-Protection against SQL injection
+SQL injection protection
 
- Useful Docker Commands
-docker-compose up -d
-docker-compose down
-docker-compose logs -f
-docker-compose up -d --build auth-service
-docker-compose down -v
-
-🧪 Testing
-# Backend
-mvn test
-
-# Frontend
-ng test
-
-👤 Author Alaeldin Mus
-
-Alaeldin
-BaAlackend Java Develope
+Explicit documentation of real-world issues
