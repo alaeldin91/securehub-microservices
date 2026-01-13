@@ -1,0 +1,186 @@
+<div class="products-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <h1 class="page-title">Product Management</h1>
+      <p class="page-subtitle">Manage and monitor all system products</p>
+    </div>
+    <button
+      *ngIf="isAdmin"
+      mat-raised-button
+      color="primary"
+      (click)="addProduct()"
+      class="add-product-btn">
+      <mat-icon>add</mat-icon>
+      <span>Add New Product</span>
+    </button>
+  </div>
+
+  <!-- Error Message Alert -->
+  <div *ngIf="errorMessage" class="error-alert" [@fadeInOut]>
+    <div class="error-content">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <div class="error-text">
+        <p class="error-title">Error</p>
+        <p class="error-message">{{ errorMessage }}</p>
+      </div>
+    </div>
+    <button mat-icon-button (click)="closeError()" class="close-btn" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loader-wrapper">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Loading products...</p>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && dataSource.data.length === 0 && !errorMessage" class="empty-state">
+    <mat-icon class="empty-icon">inventory_2</mat-icon>
+    <h3>No Products Found</h3>
+    <p>Get started by adding your first product.</p>
+    <button
+      *ngIf="isAdmin"
+      mat-raised-button
+      color="primary"
+      (click)="addProduct()">
+      <mat-icon>add</mat-icon>
+      Add Product
+    </button>
+  </div>
+
+  <!-- Table Section -->
+  <div *ngIf="!loading && dataSource.data.length > 0" class="table-wrapper">
+    <div class="table-header-info">
+      <span class="product-count">{{ totalElements }} product{{ totalElements !== 1 ? 's' : '' }} found</span>
+    </div>
+
+    <!-- Desktop View - Table -->
+    <div class="table-container" *ngIf="!isMobileView">
+      <table mat-table [dataSource]="dataSource" class="products-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="col-id">ID</th>
+          <td mat-cell *matCellDef="let element; let i = index" class="col-id">{{ i + 1 }}</td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="col-name">Product Name</th>
+          <td mat-cell *matCellDef="let element" class="col-name">
+            <div class="product-name-cell">
+              <span class="product-name">{{ element.name }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Category Column -->
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef class="col-category">Category</th>
+          <td mat-cell *matCellDef="let element" class="col-category">
+            <span class="category-badge">{{ element.category }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef class="col-status">Status</th>
+          <td mat-cell *matCellDef="let element" class="col-status">
+            <mat-chip
+              [class]="element.status === 'AVAILABLE' ? 'status-active' : 'status-inactive'"
+              [matTooltip]="element.status === 'AVAILABLE' ? 'Product is available' : 'Product is unavailable'">
+              <mat-icon class="status-icon">
+                {{ element.status === 'AVAILABLE' ? 'check_circle' : 'cancel' }}
+              </mat-icon>
+              {{ element.status }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="col-actions">Actions</th>
+          <td mat-cell *matCellDef="let element" class="col-actions">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="editProduct(element)"
+                matTooltip="Edit product"
+                class="edit-btn">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                *ngIf="isAdmin"
+                mat-icon-button
+                color="warn"
+                (click)="deleteProduct(element)"
+                matTooltip="Delete product"
+                class="delete-btn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
+      </table>
+    </div>
+
+    <!-- Mobile View - Card Layout -->
+    <div class="mobile-cards" *ngIf="isMobileView">
+      <div class="product-card" *ngFor="let product of dataSource.data; let i = index">
+        <div class="card-header">
+          <div class="card-title-section">
+            <h4 class="card-name">{{ product.name }}</h4>
+            <mat-chip
+              [class]="product.status === 'AVAILABLE' ? 'status-active' : 'status-inactive'"
+              class="card-status">
+              <mat-icon>{{ product.status === 'AVAILABLE' ? 'check_circle' : 'cancel' }}</mat-icon>
+              {{ product.status }}
+            </mat-chip>
+          </div>
+          <div class="card-actions">
+            <button mat-icon-button color="primary" (click)="editProduct(product)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              *ngIf="isAdmin"
+              mat-icon-button
+              color="warn"
+              (click)="deleteProduct(product)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-field">
+            <label>ID:</label>
+            <span>{{ i + 1 }}</span>
+          </div>
+          <div class="card-field">
+            <label>Category:</label>
+            <span class="category-badge">{{ product.category }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator
+      #paginator
+      [length]="totalElements"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+      class="paginator"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
+

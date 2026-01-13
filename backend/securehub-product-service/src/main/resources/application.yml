@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: securehub-product-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/securehub_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    defer-datasource-initialization: false
+    open-in-view: false
+
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 5055
+
+# JWT Configuration - Must match auth-service settings!
+app:
+  jwt:
+    secret: ${JWT_SECRET_KEY:48404D635166546A576E5A7234753778217A25432A462D4A614E645267556B58}
+    expiration-ms: 36000000  # 10 hours
+    header-name: Authorization
+    token-prefix: "Bearer "
+  seeder:
+    enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    disable-swagger-default-url: true
+    use-root-path: false
+  show-actuator: false
+  packages-to-scan: com.alaeldin.securehub_product_service.controller
+  paths-to-match: /api/**
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  override-with-generic-response: false
+  model-and-view-allowed: false
+
+
+logging:
+  level:
+    org.flywaydb: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Node.js Service Configuration
+nodejs:
+  service:
+    url: http://localhost:3000
+    pdf:
+      endpoint: /api/v1/product/pdf
+

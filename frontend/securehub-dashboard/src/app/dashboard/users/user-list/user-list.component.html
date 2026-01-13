@@ -1,0 +1,230 @@
+<div class="users-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <h1 class="page-title">User Management</h1>
+      <p class="page-subtitle">Manage and monitor all system users</p>
+    </div>
+    <button
+      *ngIf="isAdmin"
+      mat-raised-button
+      color="primary"
+      (click)="addUser()"
+      class="add-user-btn">
+      <mat-icon>add</mat-icon>
+      <span>Add New User</span>
+    </button>
+  </div>
+
+  <!-- Error Message Alert -->
+  <div *ngIf="errorMessage" class="error-alert" [@fadeInOut]>
+    <div class="error-content">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <div class="error-text">
+        <p class="error-title">Error</p>
+        <p class="error-message">{{ errorMessage }}</p>
+      </div>
+    </div>
+    <button mat-icon-button (click)="closeError()" class="close-btn" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loader-wrapper">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Loading users...</p>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && dataSource.data.length === 0 && !errorMessage" class="empty-state">
+    <mat-icon class="empty-icon">group</mat-icon>
+    <h3>No Users Found</h3>
+    <p>Get started by adding your first user.</p>
+    <button
+      *ngIf="isAdmin"
+      mat-raised-button
+      color="primary"
+      (click)="addUser()">
+      <mat-icon>add</mat-icon>
+      Add User
+    </button>
+  </div>
+
+  <!-- Table Section -->
+  <div *ngIf="!loading && dataSource.data.length > 0" class="table-wrapper">
+    <div class="table-header-info">
+      <span class="user-count">{{ totalElements }} user{{ totalElements !== 1 ? 's' : '' }} found</span>
+    </div>
+
+    <!-- Desktop View - Table -->
+    <div class="table-container" *ngIf="!isMobileView">
+      <table mat-table [dataSource]="dataSource" class="users-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="col-id">ID</th>
+          <td mat-cell *matCellDef="let element; let i = index" class="col-id">{{ i + 1 }}</td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="col-name">Name</th>
+          <td mat-cell *matCellDef="let element" class="col-name">
+            <div class="user-name-cell">
+              <span class="user-name">{{ element.name }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef class="col-email">Email</th>
+          <td mat-cell *matCellDef="let element" class="col-email">
+            <div class="email-cell">
+              <span class="email" [matTooltip]="element.email">{{ element.email }}</span>
+              <button mat-icon-button
+                     class="email-validate-btn"
+                     (click)="validateUserEmail(element)"
+                     [disabled]="element.emailValidating"
+                     [matTooltip]="element.emailType ? 'Email Type: ' + element.emailType : 'Click to validate email type'">
+                <mat-spinner *ngIf="element.emailValidating" diameter="16"></mat-spinner>
+                <mat-icon *ngIf="!element.emailValidating && element.emailType"
+                         [class]="getEmailTypeIconClass(element.emailType)">
+                  {{ getEmailTypeIcon(element.emailType) }}
+                </mat-icon>
+                <mat-icon *ngIf="!element.emailValidating && !element.emailType">verified</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Role Column -->
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef class="col-role">Role</th>
+          <td mat-cell *matCellDef="let element" class="col-role">
+            <span class="role-badge" [class]="'role-' + element.role.toLowerCase()">
+              {{ element.role }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef class="col-status">Status</th>
+          <td mat-cell *matCellDef="let element" class="col-status">
+            <mat-chip
+              [class]="element.status === 'ACTIVE' ? 'status-active' : 'status-inactive'"
+              [matTooltip]="element.status === 'ACTIVE' ? 'User is active' : 'User is inactive'">
+              <mat-icon class="status-icon">
+                {{ element.status === 'ACTIVE' ? 'check_circle' : 'cancel' }}
+              </mat-icon>
+              {{ element.status }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="col-actions">Actions</th>
+          <td mat-cell *matCellDef="let element" class="col-actions">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="editUser(element)"
+                matTooltip="Edit user"
+                class="edit-btn">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                *ngIf="isAdmin"
+                mat-icon-button
+                color="warn"
+                (click)="deleteUser(element)"
+                matTooltip="Delete user"
+                class="delete-btn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
+      </table>
+    </div>
+
+    <!-- Mobile View - Card Layout -->
+    <div class="mobile-cards" *ngIf="isMobileView">
+      <div class="user-card" *ngFor="let user of dataSource.data; let i = index">
+        <div class="card-header">
+          <div class="card-title-section">
+            <h4 class="card-name">{{ user.name }}</h4>
+            <mat-chip
+              [class]="user.status === 'ACTIVE' ? 'status-active' : 'status-inactive'"
+              class="card-status">
+              <mat-icon>{{ user.status === 'ACTIVE' ? 'check_circle' : 'cancel' }}</mat-icon>
+              {{ user.status }}
+            </mat-chip>
+          </div>
+          <div class="card-actions">
+            <button mat-icon-button color="primary" (click)="editUser(user)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              *ngIf="isAdmin"
+              mat-icon-button
+              color="warn"
+              (click)="deleteUser(user)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-field">
+            <label>ID:</label>
+            <span>{{ i + 1 }}</span>
+          </div>
+          <div class="card-field">
+            <label>Email:</label>
+            <div class="email-cell">
+              <span class="email">{{ user.email }}</span>
+              <button mat-icon-button
+                     class="email-validate-btn"
+                     (click)="validateUserEmail(user)"
+                     [disabled]="user.emailValidating"
+                     [matTooltip]="user.emailType ? 'Email Type: ' + user.emailType : 'Click to validate email type'">
+                <mat-spinner *ngIf="user.emailValidating" diameter="16"></mat-spinner>
+                <mat-icon *ngIf="!user.emailValidating && user.emailType"
+                         [class]="getEmailTypeIconClass(user.emailType)">
+                  {{ getEmailTypeIcon(user.emailType) }}
+                </mat-icon>
+                <mat-icon *ngIf="!user.emailValidating && !user.emailType">verified</mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="card-field">
+            <label>Role:</label>
+            <span class="role-badge" [class]="'role-' + user.role.toLowerCase()">
+              {{ user.role }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator
+      #paginator
+      [length]="totalElements"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+      class="paginator"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
+

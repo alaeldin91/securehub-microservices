@@ -1,0 +1,170 @@
+// Responsive Dashboard Styles
+
+// Toolbar Styling
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: 64px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  @media (min-width: 600px) {
+    padding: 0 16px;
+  }
+}
+
+// Menu toggle button
+.menu-toggle {
+  display: block;
+  margin-right: 12px;
+
+  @media (min-width: 1200px) {
+    display: none;
+  }
+}
+
+// App title
+.app-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (min-width: 600px) {
+    font-size: 18px;
+    margin: 0 16px;
+  }
+
+  @media (min-width: 1200px) {
+    margin: 0;
+  }
+}
+
+// Spacer
+.spacer {
+  flex: 1 1 auto;
+}
+
+// Sidenav Container
+.sidenav-container {
+  height: calc(100vh - 64px);
+  display: flex;
+}
+
+// Sidenav
+.sidenav {
+  width: 240px;
+  background: #fafafa;
+  border-right: 1px solid #e0e0e0;
+
+  @media (max-width: 1199px) {
+    width: 240px;
+    max-width: 80vw;
+  }
+}
+
+// Navigation List Items
+mat-nav-list {
+  padding-top: 8px;
+
+  mat-list-item {
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 4px 8px;
+    height: 48px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(63, 81, 181, 0.08);
+    }
+
+    &.active-link {
+      background-color: rgba(63, 81, 181, 0.15);
+      font-weight: 500;
+    }
+  }
+}
+
+// Sidenav Content
+.sidenav-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+}
+
+// Main Content
+.content {
+  padding: 16px;
+  background: #f5f6fa;
+  min-height: 100%;
+
+  @media (min-width: 600px) {
+    padding: 20px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 24px;
+  }
+}
+
+// Responsive Typography
+mat-toolbar {
+  mat-icon {
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// Material Form Field Responsive
+mat-form-field {
+  width: 100%;
+}
+
+// Mobile optimization
+@media (max-width: 599px) {
+  .sidenav-container {
+    height: calc(100vh - 56px);
+  }
+
+  .app-toolbar {
+    height: 56px;
+  }
+
+  mat-toolbar {
+    padding: 0 8px !important;
+  }
+
+  mat-nav-list mat-list-item {
+    font-size: 14px;
+  }
+}
+
+// Tablet optimization
+@media (min-width: 600px) and (max-width: 1199px) {
+  .sidenav {
+    width: 240px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+// Desktop optimization
+@media (min-width: 1200px) {
+  .sidenav {
+    width: 260px;
+  }
+
+  .content {
+    padding: 24px;
+  }
+
+  mat-nav-list mat-list-item {
+    margin: 8px;
+  }
+}

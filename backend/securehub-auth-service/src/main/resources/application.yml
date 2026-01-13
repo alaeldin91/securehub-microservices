@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: securehub-auth-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/securehub_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 5051
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    disable-swagger-default-url: true
+    use-root-path: false
+  show-actuator: false
+  packages-to-scan: com.alaeldin.securehub_auth_service.controller
+  paths-to-match: /api/**
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  override-with-generic-response: false
+  model-and-view-allowed: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET_KEY:48404D635166546A576E5A7234753778217A25432A462D4A614E645267556B58}
+    expiration-ms: 36000000  # 10 hours in milliseconds
+    header-name: Authorization
+    token-prefix: "Bearer "
+  seeder:
+    enabled: true
+    admin:
+      email: ${ADMIN_EMAIL:admin@securehub.com}
+      name: ${ADMIN_NAME:System Administrator}
+      password: ${ADMIN_PASSWORD:Admin@123}
+
+external:
+  service:
+    email-validation:
+      base-url: ${EMAIL_VALIDATION_SERVICE_URL:http://localhost:3000}
+      endpoint: /api/v1/users
+      timeout: 5
+
+logging:
+  level:
+    org.flywaydb: DEBUG
+    org.hibernate.SQL: DEBUG
+

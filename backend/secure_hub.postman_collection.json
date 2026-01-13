@@ -1,0 +1,604 @@
+{
+	"info": {
+		"_postman_id": "8f9ca646-ca24-4e66-acc0-d6690570259c",
+		"name": "secure_hub",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4958103"
+	},
+	"item": [
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Create Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set(\"product_id\", response.id);",
+									"    pm.test(\"Product created successfully\", function () {",
+									"        pm.response.to.have.status(201);",
+									"    });",
+									"    pm.test(\"Response has product ID\", function () {",
+									"        pm.expect(response.id).to.exist;",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9Vc2VyIiwic3ViIjoiaHVzc2FtLm11c2FAc2VjdXJlaHViLmNvbSIsImlhdCI6MTc2ODIwMzM5NywiZXhwIjoxNzY4MjM5Mzk3fQ.aKjGAgg7D8089JPFseSh_pBUFadQzsujuU16N6y5ndEXiZIaOvGVMp-WgEph_PiJ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Laptop Dell XPS 66\",\n    \"category\": \"Electronics\",\n    \"status\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5055/api/v1/product",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"api",
+								"v1",
+								"product"
+							]
+						},
+						"description": "Create a new product. Product name must be unique."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Products (Paginated)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has pagination data\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.content).to.be.an('array');",
+									"    pm.expect(response.totalElements).to.exist;",
+									"    pm.expect(response.totalPages).to.exist;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgyMDI3NzIsImV4cCI6MTc2ODIzODc3Mn0.O5jNPNcVUGR9V2syJjI2lwaS-Tv5NOWKLS2hfN3kxyrM_fliQE9h2Y03Z55DOuoM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5055/api/v1/product?page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"",
+								"api",
+								"v1",
+								"product"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Page number (0-indexed)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Number of items per page"
+								}
+							]
+						},
+						"description": "Retrieve a paginated list of all products"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains product details\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.id).to.exist;",
+									"    pm.expect(response.name).to.exist;",
+									"    pm.expect(response.category).to.exist;",
+									"    pm.expect(response.status).to.exist;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgyMDI3NzIsImV4cCI6MTc2ODIzODc3Mn0.O5jNPNcVUGR9V2syJjI2lwaS-Tv5NOWKLS2hfN3kxyrM_fliQE9h2Y03Z55DOuoM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5055//api/v1/product/09fc2c48-47c9-473f-bff4-e5d5a15510fb",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"",
+								"api",
+								"v1",
+								"product",
+								"09fc2c48-47c9-473f-bff4-e5d5a15510fb"
+							]
+						},
+						"description": "Retrieve a specific product by UUID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Product updated successfully\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.id).to.exist;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgyMDI3NzIsImV4cCI6MTc2ODIzODc3Mn0.O5jNPNcVUGR9V2syJjI2lwaS-Tv5NOWKLS2hfN3kxyrM_fliQE9h2Y03Z55DOuoM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Laptop Dell XPS 66 - Updated\",\n    \"category\": \"Electronics\",\n    \"status\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5055/api/v1/product/09fc2c48-47c9-473f-bff4-e5d5a15510fb",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"api",
+								"v1",
+								"product",
+								"09fc2c48-47c9-473f-bff4-e5d5a15510fb"
+							]
+						},
+						"description": "Update an existing product. Only provided fields will be updated."
+					},
+					"response": []
+				},
+				{
+					"name": "Check Product Exists by Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is boolean\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(typeof response).to.equal('boolean');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgyMDI3NzIsImV4cCI6MTc2ODIzODc3Mn0.O5jNPNcVUGR9V2syJjI2lwaS-Tv5NOWKLS2hfN3kxyrM_fliQE9h2Y03Z55DOuoM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5055/api/v1/product/exists?name=Laptop Dell XPS 15",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"api",
+								"v1",
+								"product",
+								"exists"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Laptop Dell XPS 15",
+									"description": "Product name to check"
+								}
+							]
+						},
+						"description": "Check if a product with a specific name already exists"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});",
+									"",
+									"pm.test(\"No content returned\", function () {",
+									"    pm.expect(pm.response.text()).to.be.empty;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgyMDI3NzIsImV4cCI6MTc2ODIzODc3Mn0.O5jNPNcVUGR9V2syJjI2lwaS-Tv5NOWKLS2hfN3kxyrM_fliQE9h2Y03Z55DOuoM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5055/api/v1/product/09fc2c48-47c9-473f-bff4-e5d5a15510fb",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5055",
+							"path": [
+								"api",
+								"v1",
+								"product",
+								"09fc2c48-47c9-473f-bff4-e5d5a15510fb"
+							]
+						},
+						"description": "Delete a product permanently from the system"
+					},
+					"response": []
+				}
+			],
+			"description": "All endpoints for managing products"
+		},
+		{
+			"name": "login",
+			"item": [
+				{
+					"name": "login_api",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@securehub.com\",\r\n    \"password\": \"Admin@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5051/api/v1/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "manage_users",
+			"item": [
+				{
+					"name": "get_all_users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgxNTQ5NzcsImV4cCI6MTc2ODE5MDk3N30.PgLsCpvUw2LOMokgVRXiYPqGwTxOVklbwAa9RJQyXH7THMh2tHCjD-mLnKmy7DbV",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5051/api/v1/users?page=0&size=5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_user_by_id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgxNTQ5NzcsImV4cCI6MTc2ODE5MDk3N30.PgLsCpvUw2LOMokgVRXiYPqGwTxOVklbwAa9RJQyXH7THMh2tHCjD-mLnKmy7DbV",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5051/api/v1/users/1df57b9c-b68b-4fe8-af53-2e23473d5562",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"1df57b9c-b68b-4fe8-af53-2e23473d5562"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update_user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgxNTQ5NzcsImV4cCI6MTc2ODE5MDk3N30.PgLsCpvUw2LOMokgVRXiYPqGwTxOVklbwAa9RJQyXH7THMh2tHCjD-mLnKmy7DbV",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Haji Suliman\",\r\n   \"role\":\"Admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5051/api/v1/users/1df57b9c-b68b-4fe8-af53-2e23473d5562",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"1df57b9c-b68b-4fe8-af53-2e23473d5562"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add_new_user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9Vc2VyIiwic3ViIjoiaHVzc2FtLm11c2FAc2VjdXJlaHViLmNvbSIsImlhdCI6MTc2ODE1NTI1MiwiZXhwIjoxNzY4MTkxMjUyfQ.-8WTyQHiYYrlJjPqKzTizQltB3UMDm_wGZ-iD-WznzCMuJgRWdZyomMKoe0--hQa",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n  \"name\": \"Hamid Ali\",\r\n  \"email\": \"Hamid588@example.com\",\r\n  \"password\": \"admin123\",\r\n  \"status\": \"ACTIVE\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5051/api/v1/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete_user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiUk9MRV9BZG1pbiIsInN1YiI6ImFkbWluQHNlY3VyZWh1Yi5jb20iLCJpYXQiOjE3NjgxNTQ5NzcsImV4cCI6MTc2ODE5MDk3N30.PgLsCpvUw2LOMokgVRXiYPqGwTxOVklbwAa9RJQyXH7THMh2tHCjD-mLnKmy7DbV",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5051/api/v1/users/b4d53cb5-c510-40e4-9774-a09780584250",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5051",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"b4d53cb5-c510-40e4-9774-a09780584250"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

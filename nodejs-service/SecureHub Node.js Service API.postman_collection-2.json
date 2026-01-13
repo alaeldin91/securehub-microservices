@@ -1,0 +1,239 @@
+{
+	"info": {
+		"_postman_id": "c200b429-efca-4100-b57f-d8bd869aa9b5",
+		"name": "SecureHub Node.js Service API",
+		"description": "Postman Collection for Node.js Service - Email Validation & PDF Generation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4958103"
+	},
+	"item": [
+		{
+			"name": "User Email Validation",
+			"item": [
+				{
+					"name": "Validate Users - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"users\": [\n    {\n      \"name\": \"Ahmed Ali\",\n      \"email\": \"ahmed@gmail.com\"\n    },\n    {\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"sara@company.com\"\n    },\n    {\n      \"name\": \"Omar Hassan\",\n      \"email\": \"omar@yahoo.com\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"users"
+							]
+						},
+						"description": "Validate users and check email type (PUBLIC/OFFICIAL)"
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Users - Multiple Emails",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"users\": [\n    {\n      \"name\": \"Ali Mahmoud\",\n      \"email\": \"ali@outlook.com\"\n    },\n    {\n      \"name\": \"Fatima Ahmed\",\n      \"email\": \"fatima@mycompany.com\"\n    },\n    {\n      \"name\": \"Hassan Ali\",\n      \"email\": \"hassan@hotmail.com\"\n    },\n    {\n      \"name\": \"Laila Omar\",\n      \"email\": \"laila@corporation.org\"\n    },\n    {\n      \"name\": \"Khalid Saeed\",\n      \"email\": \"khalid@live.com\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"users"
+							]
+						},
+						"description": "Test with 5 users - mix of PUBLIC and OFFICIAL emails"
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Users - All PUBLIC",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"users\": [\n    {\n      \"name\": \"User 1\",\n      \"email\": \"user1@gmail.com\"\n    },\n    {\n      \"name\": \"User 2\",\n      \"email\": \"user2@yahoo.com\"\n    },\n    {\n      \"name\": \"User 3\",\n      \"email\": \"user3@hotmail.com\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"users"
+							]
+						},
+						"description": "All users with PUBLIC email domains"
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Users - All OFFICIAL",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"users\": [\n    {\n      \"name\": \"Employee 1\",\n      \"email\": \"employee1@company.com\"\n    },\n    {\n      \"name\": \"Employee 2\",\n      \"email\": \"employee2@corporation.org\"\n    },\n    {\n      \"name\": \"Employee 3\",\n      \"email\": \"employee3@business.net\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"users"
+							]
+						},
+						"description": "All users with OFFICIAL email domains"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product PDF Generation",
+			"item": [
+				{
+					"name": "Generate PDF - Laptop",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Dell XPS 15 Laptop\",\n  \"description\": \"High-performance laptop with 15.6-inch display, Intel Core i7, 16GB RAM, 512GB SSD\",\n  \"price\": 5999.99,\n  \"stockQuantity\": 10,\n  \"status\": \"AVAILABLE\",\n  \"category\": \"Electronics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/product/pdf",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"product",
+								"pdf"
+							]
+						},
+						"description": "Generate PDF for laptop product - Full details"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate PDF - Phone",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"iPhone 15 Pro\",\n  \"description\": \"Latest iPhone with A17 Pro chip, 256GB storage, Titanium design\",\n  \"price\": 4999.00,\n  \"stockQuantity\": 20,\n  \"status\": \"AVAILABLE\",\n  \"category\": \"Smartphones\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/product/pdf",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"product",
+								"pdf"
+							]
+						},
+						"description": "Generate PDF for phone product"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate PDF - Tablet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"iPad Pro 12.9\",\n  \"description\": \"iPad Pro with M2 chip, 12.9-inch Liquid Retina XDR display\",\n  \"price\": 4499.00,\n  \"stockQuantity\": 8,\n  \"status\": \"AVAILABLE\",\n  \"category\": \"Tablets\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/{{apiVersion}}/product/pdf",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"{{apiVersion}}",
+								"product",
+								"pdf"
+							]
+						},
+						"description": "Generate PDF for tablet product"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "apiVersion",
+			"value": "v1",
+			"type": "string"
+		}
+	]
+}

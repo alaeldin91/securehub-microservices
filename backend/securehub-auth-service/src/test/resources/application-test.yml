@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: securehub-auth-service
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 0
+
+# JWT configuration for tests
+app:
+  jwt:
+    secret: 48404D635166546A576E5A7234753778217A25432A462D4A614E645267556B58
+    expiration-ms: 3600000  # 1 hour
+    header-name: Authorization
+    token-prefix: "Bearer "
+  seeder:
+    enabled: false
+

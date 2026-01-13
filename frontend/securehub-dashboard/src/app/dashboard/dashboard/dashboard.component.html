@@ -1,0 +1,74 @@
+<!-- Top Toolbar -->
+<mat-toolbar color="primary" class="app-toolbar">
+  <button
+    mat-icon-button
+    (click)="sidenav.toggle()"
+    class="menu-toggle"
+    aria-label="Toggle menu"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="app-title">SecureHub Dashboard</span>
+  <span class="spacer"></span>
+
+  <button
+    mat-icon-button
+    (click)="logout()"
+    matTooltip="Logout"
+    aria-label="Logout"
+  >
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- Layout -->
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- Side Menu -->
+  <mat-sidenav
+    #sidenav
+    [mode]="(sidenavMode$ | async)!"
+    [opened]="(sidenavOpened$ | async)!"
+    class="sidenav"
+  >
+    <mat-nav-list>
+
+      <mat-list-item
+        routerLink="/dashboard/users"
+        routerLinkActive="active-link"
+        (click)="closeSidenavMobile()"
+      >
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Users</span>
+      </mat-list-item>
+
+      <mat-list-item
+        routerLink="/dashboard/products"
+        routerLinkActive="active-link"
+        (click)="closeSidenavMobile()"
+      >
+        <mat-icon matListItemIcon>shopping_cart</mat-icon>
+        <span matListItemTitle>Products</span>
+      </mat-list-item>
+
+      <mat-list-item
+        routerLink="/dashboard/email-validation-demo"
+        routerLinkActive="active-link"
+        (click)="closeSidenavMobile()"
+      >
+        <mat-icon matListItemIcon>email</mat-icon>
+        <span matListItemTitle>Email Validation</span>
+      </mat-list-item>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content class="sidenav-content">
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

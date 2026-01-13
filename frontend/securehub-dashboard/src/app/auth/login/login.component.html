@@ -1,0 +1,59 @@
+<div class="login-container">
+  <div class="login-box">
+    <div class="login-header">
+      <h1>🔐 Login</h1>
+      <p class="subtitle">Welcome to SecureHub</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Email Input -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" autocomplete="email">
+        <mat-error *ngIf="submitted && f['email'].errors?.['required']">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="submitted && f['email'].errors?.['email']">
+          Invalid email address
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password Input -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" autocomplete="current-password">
+        <mat-error *ngIf="submitted && f['password'].errors?.['required']">
+          Password is required
+        </mat-error>
+        <mat-error *ngIf="submitted && f['password'].errors?.['minlength']">
+          Password must be at least 6 characters
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error-message">
+        <mat-icon class="error-icon">error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="full-width login-button"
+        [disabled]="loading">
+        <mat-icon *ngIf="loading" class="spinner">refresh</mat-icon>
+        <span *ngIf="!loading">Login</span>
+        <span *ngIf="loading">Processing...</span>
+      </button>
+    </form>
+
+    <!-- Demo Credentials Info -->
+    <div class="demo-info">
+      <p><strong>Demo Credentials:</strong></p>
+      <p>Email: admin&#64;securehub.com</p>
+      <p>Password: Admin&#64;123</p>
+    </div>
+  </div>
+</div>
